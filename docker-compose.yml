@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  tutor:
+    build: .
+    volumes:
+      - ./chroma_store:/app/chroma_store
+    environment:
+      - HUGGINGFACE_HUB_CACHE=/app/.cache
+    tty: true

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+langchain
+langchain_community
+requests
+pydantic
+chromadb
+huggingface_hub
+pypdf
+python-dotenv
+
