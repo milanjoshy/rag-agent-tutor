@@ -15,7 +15,7 @@ vector_store = Chroma(
 )
 
 def search_definitions(query: str) -> List[str]:
-    results = vector_store.similarity_search(query, k=3)
+    results = vector_store.similarity_search(query, k=10)
     return [doc.page_content for doc in results]
 
 def find_advanced_examples(query: str) -> List[str]:
@@ -23,9 +23,10 @@ def find_advanced_examples(query: str) -> List[str]:
     return [doc.page_content for doc in results]
 
 def generate_quiz_question(topic: str) -> str:
-    prompt = f"""Create a multiple choice question on the topic: {topic}.
-Give 4 options labeled A, B, C, and D.
-Also, mention the correct answer at the end."""
-    
-    model = LocalLLM(endpoint="http://localhost:9000/generate")  # Moved inside the function
+    # A more specific prompt for a chat model
+    prompt = f"""Given the following topic, create a multiple-choice question with four options (A, B, C, D) and specify the correct answer at the end.
+    Topic: {topic}"""
+
+    model = LocalLLM() # No endpoint needed here since it's defined in the class
     return model.invoke(prompt)
+

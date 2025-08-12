@@ -4,9 +4,13 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from typing import Optional
 from agent_tools import search_definitions, find_advanced_examples, generate_quiz_question
+from custom_llm import LocalLLM
 import uvicorn
 
 app = FastAPI()
+
+# This line was missing and caused the NameError
+llm_model = LocalLLM()
 
 class GenerationRequest(BaseModel):
     prompt: str
@@ -29,8 +33,7 @@ async def generate_text(request: GenerationRequest):
         return {"generated_text": question}
 
     else:
-        model = LocalLLM(endpoint="http://localhost:9000/generate")
-        text = model(request.prompt)  # Calls LocalLLM._call internally
+        text = llm_model.invoke(request.prompt)
         return {"generated_text": text}
 
 if __name__ == "__main__":

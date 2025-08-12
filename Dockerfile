@@ -18,5 +18,5 @@ COPY src/ ./src/
 COPY data/ ./data/
 
 # Set env and entrypoint
-ENV PYTHONPATH=/app
-CMD ["python", "src/ingest.py"]
+ENV PYTHONPATH=/app/src
+CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "9000"]

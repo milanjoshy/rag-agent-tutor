@@ -1,10 +1,27 @@
-version: '3.8'
-
 services:
-  tutor:
+  rag-tutor-app:
     build: .
+    ports:
+      - "9000:9000"
     volumes:
-      - ./chroma_store:/app/chroma_store
+      - ./chroma_db:/app/chroma_db
     environment:
-      - HUGGINGFACE_HUB_CACHE=/app/.cache
-    tty: true
+      - LLAMA_ENDPOINT=http://llama-3-2-1b-instruct:8000
+
+  llama-3-2-1b-instruct:
+    image: nvcr.io/nim/meta/llama-3.2-1b-instruct:latest
+    ports:
+      - "8001:8000"  # host:container
+    environment:
+      - NGC_API_KEY=Z3RpN3B2c21jaTEwcXVoaXVpMXJzcHRuYWg6MGQyZGIyZTUtYTg0NS00YWEyLWI0MDMtNmJiZWIyYWM5NThm
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+networks:
+  default:
+    name: rag-tutor-network
